@@ -27,3 +27,14 @@ footer{background:linear-gradient(110deg,#171d25,#242331)}
 .detail{background:linear-gradient(130deg,#f2f3f5,#e9eff1)}
 .hero-domain,.hero-role{color:#424b55}
 @media(max-width:700px){.hero-copy{padding-bottom:115px}.hero-wave{height:70px}}
+
+.hero-domain {
+  max-width: 38rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.about p + p { margin-top: 1.2rem; }
+@media (max-width: 700px) {
+  .hero-domain { font-size: .875rem; }
+}
