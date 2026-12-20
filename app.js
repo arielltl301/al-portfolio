@@ -30,22 +30,25 @@ if (wave) {
     context.clearRect(0, 0, width, height);
     offset += (pointer - offset) * 0.065;
     const phase = reducedMotion.matches ? 0 : time / 2200;
-    const color = context.createLinearGradient(0, 0, width, 0);
-    color.addColorStop(0, 'rgba(47, 107, 151, .12)');
-    color.addColorStop(.5, 'rgba(45, 111, 164, .28)');
-    color.addColorStop(1, 'rgba(88, 82, 156, .32)');
-    context.strokeStyle = color;
-    context.lineWidth = 1;
-    for (let line = 0; line < 20; line++) {
-      context.beginPath();
-      for (let x = 0; x <= width + 6; x += 6) {
-        const u = x / Math.max(width, 1);
-        const y = height * (.58 - .12 * u + .16 * Math.sin(u * 7 + phase + line * .15))
-          + (line - 9.5) * height * .009 + offset * u * 8;
-        if (x === 0) context.moveTo(x, y);
-        else context.lineTo(x, y);
+    const columns = Math.max(20, Math.round(width / 10));
+    const rows = 19;
+
+    for (let row = 0; row < rows; row++) {
+      const depth = row / (rows - 1);
+      const shade = Math.sin(Math.PI * depth);
+      for (let column = 0; column <= columns; column++) {
+        const progress = column / columns;
+        const fade = (1 - progress) ** 1.4;
+        const ripple = Math.sin(progress * 8.5 - depth * 3.3 + phase);
+        const x = progress * width + (depth - .5) * 25 * (1 - progress);
+        const y = height * (.7 - progress * .37 + (depth - .5) * .57
+          + .19 * ripple) + offset * 10 * progress;
+        const radius = (.85 + 1.65 * fade) * (.65 + .35 * shade);
+        context.fillStyle = `rgba(18, 84, 137, ${fade * (.20 + shade * .52)})`;
+        context.beginPath();
+        context.arc(x, y, radius, 0, Math.PI * 2);
+        context.fill();
       }
-      context.stroke();
     }
   }
 
