@@ -81,3 +81,23 @@ header > * { position: relative; }
   height: 66.6667%;
   mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.14) 34%, rgba(0,0,0,.38) 58%, #000 88%);
 }
+
+/* The portrait and its diagonal edge continue behind the navigation. */
+.hero-shell {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 56% 92%, #c2d9e7 0%, #e3e9ee 49%, #e7e8ea 85%);
+}
+.hero-shell header { background: transparent; z-index: 3; }
+.hero-shell header::before { content: none; }
+.hero-shell .intro { isolation: auto; background: transparent; }
+.hero-shell .hero-art {
+  z-index: 1;
+  clip-path: polygon(29.09% 0, 100% 0, 100% 100%, 0 100%);
+}
+.hero-shell .hero-copy { z-index: 2; }
+@media (max-width: 700px) {
+  .hero-shell .hero-art {
+    clip-path: polygon(22.8% 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
