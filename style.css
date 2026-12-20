@@ -130,3 +130,8 @@ header > * { position: relative; }
   .metric + .metric { padding-left: 8px; }
   .metric span { font-size: .6875rem; }
 }
+
+.detail li em {
+  color: #203951;
+  font-style: italic;
+}
