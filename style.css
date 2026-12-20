@@ -103,28 +103,20 @@ header > * { position: relative; }
 }
 
 
-/* Quiet date labels give the role and logo visual priority. */
+/* Keep dates secondary to the role and company. */
 .role-date {
-  display: inline-block;
-  width: fit-content;
-  max-width: 100%;
-  margin-top: 9px;
-  padding: 3px 8px;
-  border: 1px solid #95aebd;
-  border-radius: 4px;
+  margin-top: 7px;
   color: #345365;
-  font-size: .8125rem;
+  font-size: .75rem;
   font-weight: 500;
-  line-height: 1.35;
+  line-height: 1.4;
   font-variant-numeric: tabular-nums;
 }
-.role-tab[aria-selected="true"] .role-date {
-  border-color: #628ba3;
-  background-color: rgb(255 255 255 / 25%);
-  color: #17384c;
-}
+.role-tab[aria-selected="true"] .role-date { color: #17384c; }
 .detail-meta > span:first-child {
-  font-weight: 600;
+  font-size: .75rem;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
+  text-transform: none;
   color: #345365;
 }
