@@ -13,3 +13,77 @@ list.innerHTML=roles.map((r,i)=>`<button class="role-tab" role="tab" id="tab-${i
 function select(i,focus=false){const r=roles[i];list.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1;if(j===i&&focus)b.focus()});panel.setAttribute('aria-labelledby',`tab-${i}`);panel.innerHTML=`<div class="detail-meta"><span>${r.date}</span><span>${r.place}</span></div><h3>${r.title}</h3><a class="company company-link" href="${r.website}" target="_blank" rel="noopener noreferrer"><img class="detail-logo" src="${r.logo}" alt="${r.brand} logo"><span>${r.brand}<small>Visit company website</small></span></a><div class="tag-row">${r.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div><div class="metrics">${r.metrics.map(m=>`<div class="metric"><strong>${m[0]}</strong><span>${m[1]}</span></div>`).join('')}</div><h4>THE WORK & THE IMPACT</h4><ul>${r.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>`;}
 list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)select(Number(b.dataset.index));});
 list.addEventListener('keydown',e=>{const b=e.target.closest('button');if(!b)return;let i=Number(b.dataset.index);if(['ArrowDown','ArrowRight'].includes(e.key))i=(i+1)%roles.length;else if(['ArrowUp','ArrowLeft'].includes(e.key))i=(i+roles.length-1)%roles.length;else if(e.key==='Home')i=0;else if(e.key==='End')i=roles.length-1;else return;e.preventDefault();select(i,true)});select(0);
+
+const wave = document.querySelector('.hero-wave');
+if (wave) {
+  const context = wave.getContext('2d');
+  const banner = wave.closest('.intro');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let width = 0;
+  let height = 0;
+  let frame = 0;
+  let pointer = 0;
+  let offset = 0;
+  let visible = true;
+
+  function paintWave(time = 0) {
+    context.clearRect(0, 0, width, height);
+    offset += (pointer - offset) * 0.065;
+    const phase = reducedMotion.matches ? 0 : time / 2200;
+    const color = context.createLinearGradient(0, 0, width, 0);
+    color.addColorStop(0, 'rgba(47, 107, 151, .12)');
+    color.addColorStop(.5, 'rgba(45, 111, 164, .28)');
+    color.addColorStop(1, 'rgba(88, 82, 156, .32)');
+    context.strokeStyle = color;
+    context.lineWidth = 1;
+    for (let line = 0; line < 20; line++) {
+      context.beginPath();
+      for (let x = 0; x <= width + 6; x += 6) {
+        const u = x / Math.max(width, 1);
+        const y = height * (.84 - .26 * u + .085 * Math.sin(u * 7 + phase + line * .15))
+          + (line - 9.5) * height * .009 + offset * u * 30;
+        if (x === 0) context.moveTo(x, y);
+        else context.lineTo(x, y);
+      }
+      context.stroke();
+    }
+  }
+
+  function animateWave(time) {
+    paintWave(time);
+    frame = requestAnimationFrame(animateWave);
+  }
+
+  function updateMotion() {
+    cancelAnimationFrame(frame);
+    if (visible && !reducedMotion.matches) frame = requestAnimationFrame(animateWave);
+    else {
+      offset = 0;
+      paintWave();
+    }
+  }
+
+  new ResizeObserver(() => {
+    const bounds = wave.getBoundingClientRect();
+    const scale = Math.min(devicePixelRatio, 2);
+    width = bounds.width;
+    height = bounds.height;
+    wave.width = Math.round(width * scale);
+    wave.height = Math.round(height * scale);
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+    paintWave();
+  }).observe(wave);
+
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    updateMotion();
+  }).observe(banner);
+
+  banner.addEventListener('pointermove', event => {
+    if (reducedMotion.matches || event.pointerType === 'touch') return;
+    const bounds = banner.getBoundingClientRect();
+    pointer = (event.clientY - bounds.top) / bounds.height * 2 - 1;
+  });
+  banner.addEventListener('pointerleave', () => { pointer = 0; });
+  reducedMotion.addEventListener('change', updateMotion);
+}

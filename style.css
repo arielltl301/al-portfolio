@@ -8,3 +8,10 @@ header{position:relative;height:100px;background:#d7d7d7}header .wordmark,nav{co
 @media(max-width:700px){header{height:auto;min-height:90px;padding:20px 5%;gap:16px;flex-wrap:wrap}nav{gap:14px;flex-wrap:wrap}.intro{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);min-height:380px}.hero-copy{padding:38px 9%}.hello{font-size:20px;margin-bottom:18px}h1{font-size:clamp(36px,8vw,56px);letter-spacing:-2px}.hero-role{font-size:17px;line-height:1.4}.hero-domain{font-size:13px;line-height:1.6;margin:12px 0 25px}.text-link{font-size:11px;padding:4px 12px}.hero-art{min-height:0;padding:0;clip-path:none}.hero-portrait{object-position:48% center}}
 
 .role-logo{display:block;width:85px;height:32px;object-fit:contain;object-position:left center;background:white;padding:5px;margin-bottom:10px}.company-link{display:flex;align-items:center;gap:16px;margin-top:18px!important;width:fit-content}.detail-logo{width:110px;height:50px;object-fit:contain;background:white;padding:8px}.company-link small{display:block;text-decoration:underline;font-size:12px;margin-top:4px}.company-link:hover{color:black}.role-tab{min-width:0}
+
+/* Ambient motion sits behind the introduction and beside the portrait. */
+.intro{background:radial-gradient(ellipse at 56% 92%,#c2d9e7 0%,#e3e9ee 49%,#e7e8ea 85%);isolation:isolate}
+.hero-wave{position:absolute;inset:0 auto 0 0;width:66.6667%;height:100%;pointer-events:none}
+.hero-copy{grid-column:1;grid-row:1}
+.hero-art{grid-column:2;grid-row:1}
+header{background:#e7e8ea}
