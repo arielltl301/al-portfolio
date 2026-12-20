@@ -74,3 +74,10 @@ header > * { position: relative; }
   }
   .hero-portrait { object-position: 48% 45%; }
 }
+
+/* Let the dotted mesh rise into the left panel while protecting the copy. */
+.hero-wave {
+  width: 56%;
+  height: 66.6667%;
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.14) 34%, rgba(0,0,0,.38) 58%, #000 88%);
+}

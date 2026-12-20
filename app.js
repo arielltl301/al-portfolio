@@ -41,7 +41,7 @@ if (wave) {
         const fade = (1 - progress) ** 1.4;
         const ripple = Math.sin(progress * 8.5 - depth * 3.3 + phase);
         const x = progress * width + (depth - .5) * 25 * (1 - progress);
-        const y = height * (.7 - progress * .37 + (depth - .5) * .57
+        const y = height * (.77 - progress * .34 + (depth - .5) * .69
           + .19 * ripple) + offset * 10 * progress;
         const radius = (.85 + 1.65 * fade) * (.65 + .35 * shade);
         context.fillStyle = `rgba(18, 84, 137, ${fade * (.20 + shade * .52)})`;
