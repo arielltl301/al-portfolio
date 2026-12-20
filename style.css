@@ -38,3 +38,6 @@ footer{background:linear-gradient(110deg,#171d25,#242331)}
 @media (max-width: 700px) {
   .hero-domain { font-size: .875rem; }
 }
+
+.hero-domain strong { color: #203951; }
+.about strong { color: #d1e5fa; font-weight: 700; }
