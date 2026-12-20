@@ -145,3 +145,47 @@ header > * { position: relative; }
 
 .schools .school-description { color: #394f61; }
 .school-description em { color: #203951; }
+
+/* A soft current travels across the cards while links stay in place. */
+#expertise { position: relative; isolation: isolate; overflow: hidden; }
+#expertise::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 22% -30% 0;
+  background: radial-gradient(ellipse at 44% 68%, #a4cce9 0%, transparent 51%),
+    radial-gradient(ellipse at 70% 52%, #abcfd4 0%, transparent 44%);
+  animation: skills-current 12s ease-in-out infinite alternate;
+  opacity: .55;
+  pointer-events: none;
+}
+@keyframes skills-current {
+  from { transform: translateX(-16%) skewY(-7deg); }
+  to { transform: translateX(16%) skewY(4deg); }
+}
+.skills-grid { gap: 18px; }
+.skill-card {
+  min-width: 0;
+  border: 1px solid #b3c9d6;
+  border-radius: 14px;
+  background: rgb(248 252 255 / 68%);
+  padding: 20px;
+}
+.skills-grid .skill-card h3 { margin: 0 0 16px; border: 0; padding: 0; color: #163549; }
+.skill-list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.skill-list li { max-width: 100%; }
+.skill-list span, .skill-list a {
+  display: block;
+  background: #e3edf4;
+  color: #203951;
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: .875rem;
+  line-height: 1.45;
+}
+.skill-list a { background: #d4e8f5; text-decoration: underline; text-underline-offset: 3px; }
+.skill-list a:hover { background: #bfdbee; }
+.skill-card:last-child .skill-list { display: grid; }
+@media (prefers-reduced-motion: reduce) {
+  #expertise::before { animation: none; }
+}
