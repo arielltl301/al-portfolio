@@ -41,3 +41,36 @@ footer{background:linear-gradient(110deg,#171d25,#242331)}
 
 .hero-domain em { color: #203951; }
 .about em { color: #d1e5fa; }
+
+/* Continue the photo's blue palette through the header and diagonal split. */
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(108deg, #a6cce1, #89bedb 67%, #add8eb);
+  clip-path: polygon(61% 0, 100% 0, 100% 100%, 59% 100%);
+  pointer-events: none;
+}
+header > * { position: relative; }
+.intro { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.hero-copy { padding-left: 16%; padding-right: 3%; }
+.hero-art {
+  position: absolute;
+  grid-area: auto;
+  inset: 0 0 0 45%;
+  clip-path: polygon(25.4545% 0, 100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(160deg, #84b9d5, #9ac7df 58%, #60889e);
+}
+.hero-portrait { object-position: 52% 45%; }
+@media (max-width: 1000px) {
+  .hero-copy { padding-left: 12%; }
+}
+@media (max-width: 700px) {
+  header::before { clip-path: polygon(56% 0, 100% 0, 100% 100%, 54% 100%); }
+  .hero-copy { padding-left: 10%; padding-right: 7%; }
+  .hero-art {
+    left: 43%;
+    clip-path: polygon(19.2982% 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .hero-portrait { object-position: 48% 45%; }
+}
