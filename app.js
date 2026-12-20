@@ -40,8 +40,8 @@ if (wave) {
       context.beginPath();
       for (let x = 0; x <= width + 6; x += 6) {
         const u = x / Math.max(width, 1);
-        const y = height * (.84 - .26 * u + .085 * Math.sin(u * 7 + phase + line * .15))
-          + (line - 9.5) * height * .009 + offset * u * 30;
+        const y = height * (.58 - .12 * u + .16 * Math.sin(u * 7 + phase + line * .15))
+          + (line - 9.5) * height * .009 + offset * u * 8;
         if (x === 0) context.moveTo(x, y);
         else context.lineTo(x, y);
       }

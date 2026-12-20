@@ -15,3 +15,15 @@ header{position:relative;height:100px;background:#d7d7d7}header .wordmark,nav{co
 .hero-copy{grid-column:1;grid-row:1}
 .hero-art{grid-column:2;grid-row:1}
 header{background:#e7e8ea}
+
+/* Keep ambient motion below the copy and add restrained section depth. */
+.hero-wave{top:auto;bottom:0;height:95px}
+.hero-copy{padding-bottom:145px}
+.journey{background:linear-gradient(135deg,#e6e9ee 0%,#e0e6eb 55%,#dce8e9 100%)}
+.education{background:linear-gradient(120deg,#e0e7eb 0%,#e8e7ee 100%)}
+.expertise{background:linear-gradient(145deg,#e8e7ee 0%,#e0e8eb 65%,#dbe7e6 100%)}
+.about{background:linear-gradient(115deg,#18232c 0%,#20232e 60%,#262335 100%)}
+footer{background:linear-gradient(110deg,#171d25,#242331)}
+.detail{background:linear-gradient(130deg,#f2f3f5,#e9eff1)}
+.hero-domain,.hero-role{color:#424b55}
+@media(max-width:700px){.hero-copy{padding-bottom:115px}.hero-wave{height:70px}}
