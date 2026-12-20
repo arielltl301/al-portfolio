@@ -120,3 +120,13 @@ header > * { position: relative; }
   text-transform: none;
   color: #345365;
 }
+
+.metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.metric { min-width: 0; padding-right: 10px; }
+.metric + .metric { padding-left: 14px; }
+.metric strong { font-size: clamp(1.25rem, 3vw, 2.625rem); letter-spacing: -.045em; }
+.metric span { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .metric + .metric { padding-left: 8px; }
+  .metric span { font-size: .6875rem; }
+}
