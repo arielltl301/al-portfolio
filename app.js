@@ -7,12 +7,40 @@ const roles=[
 {company:'B3 Networks · Accounts',date:'09.2016 - 12.2018',place:'Ho Chi Minh City, Vietnam',title:'Account Manager',tags:['Customer relationships','Sales enablement','Partnerships'],metrics:[["25%", "increase in annual recurring revenue"], ["90+", "customer satisfaction maintained"], ["80%", "of partners boosted monthly sales"]],bullets:['Led five account managers serving <em>Fortune 500 clients</em>, delivering personalized solutions and managing feature requests.','Maintained CSAT above 90 while increasing <em>annual recurring revenue by 25%</em>.','Pioneered the first Partnership Success Scheme with marketing consultation and sales enablement, <em>boosting monthly sales for 80% of partners</em>.']}
 ];
 const brands=[["https://arraycorp.com/", "https://a.storyblok.com/f/289207482902754/468x116/efad263357/logo-wordmark.svg"], ["https://www.futronicsus.com/", "https://cdn.builtin.com/cdn-cgi/image/f=auto,fit=contain,w=200,h=200,q=100/sites/www.builtin.com/files/2022-09/logo_1.jpeg"], ["https://aws.amazon.com/", "https://a0.awsstatic.com/libra-css/images/site/touch-icon-ipad-144-smile.png"], ["https://www.skedulo.com/", "https://assets.skedulo.com/assets/design/skedulo-design-system/ui/nav-logo-word.svg"], ["https://www.b3networks.com/", "https://images.squarespace-cdn.com/content/v1/605946bb59f141190828615d/f34ab602-4525-41e3-ade8-bccadf28d6e2/B3+NETWORKS.png?format=1500w"]];
-roles.forEach((r,i)=>{[r.website,r.logo]=brands[Math.min(i,4)];r.brand=i>=4?"B3 Networks (formerly Hoiio)":r.company;});
-const list=document.querySelector('#roles'),panel=document.querySelector('#role-detail');
-list.innerHTML=roles.map((r,i)=>`<button class="role-tab" role="tab" id="tab-${i}" aria-controls="role-detail" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-index="${i}"><span><img class="role-logo" src="${r.logo}" alt=""><span class="role-company">${r.company}</span><span class="role-date">${r.date}</span></span><span class="role-indicator" aria-hidden="true">+</span></button>`).join('');
-function select(i,focus=false){const r=roles[i];list.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1;if(j===i&&focus)b.focus()});panel.setAttribute('aria-labelledby',`tab-${i}`);panel.innerHTML=`<div class="detail-meta"><span>${r.date}</span><span>${r.place}</span></div><h3>${r.title}</h3><a class="company company-link" href="${r.website}" target="_blank" rel="noopener noreferrer"><img class="detail-logo" src="${r.logo}" alt="${r.brand} logo"><span>${r.brand}<small>Visit company website</small></span></a><div class="tag-row">${r.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div><div class="metrics">${r.metrics.map(m=>`<div class="metric"><strong>${m[0]}</strong><span>${m[1]}</span></div>`).join('')}</div><h4>THE WORK & THE IMPACT</h4><ul>${r.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>`;}
-list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)select(Number(b.dataset.index));});
-list.addEventListener('keydown',e=>{const b=e.target.closest('button');if(!b)return;let i=Number(b.dataset.index);if(['ArrowDown','ArrowRight'].includes(e.key))i=(i+1)%roles.length;else if(['ArrowUp','ArrowLeft'].includes(e.key))i=(i+roles.length-1)%roles.length;else if(e.key==='Home')i=0;else if(e.key==='End')i=roles.length-1;else return;e.preventDefault();select(i,true)});select(0);
+const companies = brands.map(([website, logo], index) => ({
+  website,
+  logo,
+  name: index === 4 ? 'B3 Networks (formerly Hoiio)' : roles[index].company,
+  roles: index === 4 ? roles.slice(4) : [roles[index]],
+}));
+
+const list = document.querySelector('#roles');
+const panel = document.querySelector('#role-detail');
+
+list.innerHTML = companies.map((company, index) => `
+  <button class="company-tile" type="button" id="company-${index}"
+    aria-label="${company.name}" aria-controls="role-detail" aria-expanded="false"
+    data-company="${index}">
+    <img class="role-logo" src="${company.logo}" alt="">
+  </button>`).join('');
+
+function renderRole(r, company) {
+  return `<section class="company-role"><div class="detail-meta"><span>${r.date}</span><span>${r.place}</span></div><h3>${r.title}</h3><a class="company company-link" href="${company.website}" target="_blank" rel="noopener noreferrer"><img class="detail-logo" src="${company.logo}" alt="${company.name} logo"><span>${company.name}<small>Visit company website</small></span></a><div class="tag-row">${r.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div><div class="metrics">${r.metrics.map(m=>`<div class="metric"><strong>${m[0]}</strong><span>${m[1]}</span></div>`).join('')}</div><h4>THE WORK & THE IMPACT</h4><ul>${r.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></section>`;
+}
+
+list.addEventListener('click', event => {
+  const button = event.target.closest('button[data-company]');
+  if (!button) return;
+  const opening = button.getAttribute('aria-expanded') === 'false';
+  list.querySelectorAll('button').forEach(tile => {
+    tile.setAttribute('aria-expanded', String(tile === button && opening));
+  });
+  panel.hidden = !opening;
+  if (!opening) return;
+  const company = companies[Number(button.dataset.company)];
+  panel.setAttribute('aria-labelledby', button.id);
+  panel.innerHTML = company.roles.map(role => renderRole(role, company)).join('');
+});
 
 const wave = document.querySelector('.hero-wave');
 if (wave) {

@@ -189,3 +189,36 @@ header > * { position: relative; }
 @media (prefers-reduced-motion: reduce) {
   #expertise::before { animation: none; }
 }
+
+/* Company logos open the experience details below. */
+.career-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.career-grid .roles {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 24px);
+  border: 0;
+}
+.company-tile {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 86px;
+  padding: 16px;
+  border: 1px solid #afc4d1;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 30%);
+  color: #102e41;
+  cursor: pointer;
+  transition: background-color .18s, border-color .18s;
+}
+.company-tile:hover { background: #d6e5ed; border-color: #7499ae; }
+.company-tile[aria-expanded="true"] { background: #98bfd5; border-color: #245575; }
+.company-tile .role-logo { width: min(112px, 100%); height: 40px; object-position: center; margin: 0; }
+.company-tile:focus-visible { outline: 2px solid #245575; outline-offset: 3px; }
+.career-grid .detail { min-height: 0; }
+.company-role + .company-role { border-top: 1px solid #a6b4be; margin-top: 24px; padding-top: 24px; }
+@media (max-width: 700px) {
+  .career-grid .roles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .company-tile { min-height: 68px; padding: 10px; }
+  .company-tile .role-logo { height: 32px; }
+}
