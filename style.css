@@ -143,8 +143,8 @@ header > * { position: relative; }
 .project-company img { flex-shrink: 0; object-fit: contain; border-radius: 4px; }
 .applied-projects li p { margin-bottom: 0; }
 
-.schools .school-description { color: #394f61; }
-.school-description em { color: #203951; }
+.schools .school-description { color: #394f61; font-size: .875rem; font-style: italic; }
+.school-description strong { color: #203951; }
 
 /* A soft current travels across the cards while links stay in place. */
 #expertise { position: relative; isolation: isolate; overflow: hidden; }
