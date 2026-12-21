@@ -139,6 +139,8 @@ if (careerChat) {
     /\bskedulo\b/i, /\b(b3|hoiio)\b/i, /\b(b3|hoiio)\b/i,
   ];
   let recentRoles = [];
+  let recentCase;
+  const cases = typeof careerCases === 'undefined' ? [] : careerCases;
 
   function answerQuestion(question) {
     const text = question.toLowerCase();
@@ -177,12 +179,40 @@ if (careerChat) {
       return { intro: 'Applied AI projects', items: projects, link: ['#education', 'View education projects'] };
     }
 
+    const topicTerms = terms.filter(term => !/^(array|aws|amazon|futronics|skedulo|hoiio|b3|networks|inc|corporation|experience|role|product|manager|other|more|details|first|second|compare|versus|difference|differ)$/.test(term));
+    const casePool = cases.filter(entry => !scoped.length || scoped.includes(roles[entry.role]));
+    const ranked = casePool.map(entry => {
+      const keywords = new Set(entry.terms.split(' '));
+      return { entry, score: topicTerms.reduce((sum, term) => sum + Number(keywords.has(term)), 0) };
+    }).sort((a, b) => b.score - a.score);
+    const followUp = recentCase && !named.length &&
+      /^(?:and )?(?:tell me more|more details|what (?:changed|were the results)|how did (?:that|it) work)\b/.test(text);
+    const comparing = new Set(named.map(role => role.company.split(' · ')[0])).size > 1;
+    const compareMatches = named.map(role => ranked.find(item => item.entry.role === roles.indexOf(role)))
+      .filter(item => item && (!topicTerms.length || item.score > 0));
+    const strongest = ranked[0];
+    const broadTopic = !scoped.length && /\b(examples|where|across|companies|healthcare|leadership)\b/.test(text);
+    const picked = followUp ? [recentCase] : comparing ? compareMatches.map(item => item.entry) :
+      broadTopic ? ranked.filter(item => item.score > 0).slice(0, 3).map(item => item.entry) :
+      strongest && (strongest.score > 0 || (!topicTerms.length && scoped.length)) ? [strongest.entry] : [];
+    if (picked.length) {
+      recentCase = picked[0];
+      recentRoles = [...new Set(picked.map(entry => roles[entry.role]))];
+      return {
+        intro: picked.length === 1 ? picked[0].title : 'Relevant examples',
+        items: picked.flatMap(entry => [
+          (picked.length > 1 ? entry.title + ' — ' : '') + entry.summary, ...entry.facts,
+        ]),
+        link: ['#journey', 'View career journey'],
+      };
+    }
+
     const candidates = (scoped.length ? scoped : roles).flatMap(role =>
       role.bullets.map(bullet => {
         const words = new Set((plain(bullet).toLowerCase() + ' ' + role.tags.join(' ').toLowerCase()).match(/[a-z0-9]+/g) || []);
-        return { role, bullet: plain(bullet), score: terms.reduce((score, term) => score + Number(words.has(term)), 0) };
+        return { role, bullet: plain(bullet), score: topicTerms.reduce((score, term) => score + Number(words.has(term)), 0) };
       }));
-    const matches = candidates.filter(item => scoped.length || item.score > 0)
+    const matches = candidates.filter(item => item.score > 0 || (!topicTerms.length && scoped.length))
       .sort((a, b) => b.score - a.score).slice(0, 3);
     if (!matches.length) {
       return { intro: 'I couldn’t find that in the portfolio. Try a company name or a topic like AI agents, robotics, retention, or education.' };
