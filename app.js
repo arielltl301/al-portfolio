@@ -31,7 +31,10 @@ function renderRole(r, company) {
 list.addEventListener('click', event => {
   const button = event.target.closest('button[data-company]');
   if (!button) return;
-  const opening = button.getAttribute('aria-expanded') === 'false';
+  showCompany(button, button.getAttribute('aria-expanded') === 'false');
+});
+
+function showCompany(button, opening) {
   list.querySelectorAll('button').forEach(tile => {
     tile.setAttribute('aria-expanded', String(tile === button && opening));
   });
@@ -40,7 +43,9 @@ list.addEventListener('click', event => {
   const company = companies[Number(button.dataset.company)];
   panel.setAttribute('aria-labelledby', button.id);
   panel.innerHTML = company.roles.map(role => renderRole(role, company)).join('');
-});
+}
+
+showCompany(list.querySelector('[data-company="0"]'), true);
 
 const wave = document.querySelector('.hero-wave');
 if (wave) {
