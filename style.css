@@ -248,14 +248,43 @@ header > * { position: relative; }
 .footer-profiles a { text-decoration: underline; text-underline-offset: .2em; }
 
 .career-chat {
-  max-width: 1180px;
-  margin: 28px auto 0;
-  border-radius: 16px;
-  background: linear-gradient(130deg, #f2f8fb, #d8e9f3);
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 20;
   color: #163549;
 }
-.career-chat summary { cursor: pointer; padding: 16px 20px; font-weight: 650; }
-.chat-body { padding: 0 20px 20px; }
+.career-chat summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: #245575;
+  color: white;
+  font-weight: 650;
+  box-shadow: 0 6px 22px rgb(22 53 73 / 25%);
+  list-style: none;
+}
+.career-chat summary::-webkit-details-marker { display: none; }
+.career-chat summary:hover { background: #163e59; }
+.career-chat[open] summary { width: fit-content; margin-left: auto; }
+.chat-body {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  box-sizing: border-box;
+  width: min(410px, calc(100vw - 32px));
+  max-height: min(560px, calc(100dvh - 90px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  border: 1px solid #aac5d6;
+  border-radius: 16px;
+  background: linear-gradient(130deg, #f2f8fb, #d8e9f3);
+  box-shadow: 0 8px 30px rgb(22 53 73 / 22%);
+}
 .chat-body > p { margin: 0 0 12px; }
 .chat-prompts { display: flex; flex-wrap: wrap; gap: 8px; }
 .chat-prompts button, .chat-form button {
@@ -267,7 +296,7 @@ header > * { position: relative; }
   cursor: pointer;
 }
 .chat-prompts button:hover { background: #dcecf6; }
-.chat-messages { max-height: 340px; overflow: auto; margin: 12px 0; }
+.chat-messages { max-height: min(300px, 32dvh); overflow: auto; margin: 12px 0; }
 .chat-messages:empty { display: none; }
 .chat-message { margin: 8px 2px; padding: 10px 14px; border-radius: 10px; background: #f7fafc; }
 .chat-message--question { background: #c9e1ee; }
@@ -278,3 +307,5 @@ header > * { position: relative; }
 .chat-form > div { display: flex; gap: 8px; }
 .chat-form input { width: 100%; min-width: 0; padding: 10px; font: inherit; border: 1px solid #65889d; border-radius: 8px; background: #fff; }
 .chat-form button { color: #fff; background: #245575; }
+
+footer { padding-bottom: max(86px, calc(70px + env(safe-area-inset-bottom))); }

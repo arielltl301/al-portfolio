@@ -230,6 +230,13 @@ if (careerChat) {
     chatInput.focus();
   }
 
+  careerChat.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && careerChat.open) {
+      careerChat.open = false;
+      careerChat.querySelector('summary').focus();
+    }
+  });
+
   careerChat.querySelector('form').addEventListener('submit', event => {
     event.preventDefault();
     ask(chatInput.value);
