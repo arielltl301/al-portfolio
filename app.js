@@ -127,3 +127,114 @@ if (wave) {
   banner.addEventListener('pointerleave', () => { pointer = 0; });
   reducedMotion.addEventListener('change', updateMotion);
 }
+
+const careerChat = document.querySelector('#career-chat');
+if (careerChat) {
+  const chatLog = careerChat.querySelector('.chat-messages');
+  const chatInput = careerChat.querySelector('input');
+  const plain = html => html.replace(/<[^>]+>/g, '');
+  const ignore = new Set('about a an and are at can did do does for from had has her how i in is it me of on or she the tell to was were what when where which who with work worked you your ariel'.split(' '));
+  const aliases = [
+    /\barray\b/i, /\bfutronics\b/i, /\b(aws|amazon)\b/i,
+    /\bskedulo\b/i, /\b(b3|hoiio)\b/i, /\b(b3|hoiio)\b/i,
+  ];
+  let recentRoles = [];
+
+  function answerQuestion(question) {
+    const text = question.toLowerCase();
+    const terms = [...new Set(text.match(/[a-z0-9]+/g) || [])]
+      .filter(term => term.length > 1 && !ignore.has(term));
+    const named = roles.filter((role, index) => aliases[index].test(text));
+    if (/\b(education|mba|cmu|university|degree|studied|ftu|school)\b/.test(text) && !named.length) {
+      const degrees = Array.from(document.querySelectorAll('.schools article'), school =>
+        school.querySelector('h3').textContent.trim() + ' — ' + school.querySelector('.degree').textContent.trim());
+      return { intro: 'Education', items: degrees, link: ['#education', 'View education'] };
+    }
+    if (/\b(skills|expertise|toolkit)\b/.test(text) && !named.length && terms.length < 3) {
+      const items = Array.from(document.querySelectorAll('.skill-card'), card =>
+        card.querySelector('h3').textContent + ' — ' +
+        Array.from(card.querySelectorAll('li'), li => li.textContent).join(', '));
+      return { intro: 'Skills and continued learning', items, link: ['#expertise', 'View skills'] };
+    }
+    if (/\b(career journey|career overview|background|tell me about (ariel|yourself)|work experience|companies)\b/.test(text) && !named.length) {
+      return { intro: 'Career overview', items: roles.map(role => role.title + ' at ' + role.company + ' (' + role.date + ')'), link: ['#journey', 'View experience'] };
+    }
+
+    const scoped = named.length ? named :
+      /\b(there|that role|those|it|and what)\b/.test(text) ? recentRoles : [];
+    if (scoped.length && /\b(when|dates|duration|how long|titles?)\b/.test(text)) {
+      recentRoles = scoped;
+      return { intro: 'Roles and dates', items: scoped.map(role =>
+        role.title + ' at ' + role.company + ' (' + role.date + ')'), link: ['#journey', 'View experience'] };
+    }
+    if (scoped.length && /\b(impact|metrics|results)\b/.test(text) && terms.filter(term => !/^(impact|metrics|results|array|aws|amazon|futronics|skedulo|hoiio|b3|networks)$/.test(term)).length === 0) {
+      recentRoles = scoped;
+      return { intro: 'Reported outcomes', items: scoped.flatMap(role =>
+        role.metrics.map(([value, label]) => value + ' — ' + label)), link: ['#journey', 'View experience'] };
+    }
+    if (/\b(home depot|venera|capstone|applied ai projects)\b/.test(text)) {
+      const projects = Array.from(document.querySelectorAll('.applied-projects li'), li => li.innerText.trim().replace(/\s+/g, ' '));
+      return { intro: 'Applied AI projects', items: projects, link: ['#education', 'View education projects'] };
+    }
+
+    const candidates = (scoped.length ? scoped : roles).flatMap(role =>
+      role.bullets.map(bullet => {
+        const words = new Set((plain(bullet).toLowerCase() + ' ' + role.tags.join(' ').toLowerCase()).match(/[a-z0-9]+/g) || []);
+        return { role, bullet: plain(bullet), score: terms.reduce((score, term) => score + Number(words.has(term)), 0) };
+      }));
+    const matches = candidates.filter(item => scoped.length || item.score > 0)
+      .sort((a, b) => b.score - a.score).slice(0, 3);
+    if (!matches.length) {
+      return { intro: 'I couldn’t find that in the portfolio. Try a company name or a topic like AI agents, robotics, retention, or education.' };
+    }
+    recentRoles = scoped.length ? scoped : [...new Set(matches.map(item => item.role))];
+    return {
+      intro: 'From Ariel’s experience',
+      items: matches.map(({ role, bullet }) => role.company + ' — ' + bullet),
+      link: ['#journey', 'View career journey'],
+    };
+  }
+
+  function addMessage(label, question, answer) {
+    const message = document.createElement('div');
+    message.className = 'chat-message' + (question ? ' chat-message--question' : '');
+    const title = document.createElement('strong');
+    title.textContent = label;
+    const content = document.createElement('p');
+    content.textContent = question || answer.intro;
+    message.append(title, content);
+    if (answer?.items?.length) {
+      const entries = document.createElement('ul');
+      for (const item of answer.items) {
+        const li = document.createElement('li');
+        li.textContent = item;
+        entries.append(li);
+      }
+      message.append(entries);
+    }
+    if (answer?.link) {
+      const link = document.createElement('a');
+      [link.href, link.textContent] = answer.link;
+      message.append(link);
+    }
+    chatLog.append(message);
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+
+  function ask(question) {
+    const cleaned = question.trim();
+    if (!cleaned) return;
+    addMessage('You', cleaned);
+    addMessage('Portfolio assistant', '', answerQuestion(cleaned));
+    chatInput.value = '';
+    chatInput.focus();
+  }
+
+  careerChat.querySelector('form').addEventListener('submit', event => {
+    event.preventDefault();
+    ask(chatInput.value);
+  });
+  for (const prompt of careerChat.querySelectorAll('.chat-prompts button')) {
+    prompt.addEventListener('click', () => ask(prompt.textContent));
+  }
+}
