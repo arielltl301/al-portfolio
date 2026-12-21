@@ -7,12 +7,16 @@ const roles=[
 {company:'B3 Networks · Accounts',date:'09.2016 - 12.2018',place:'Ho Chi Minh City, Vietnam',title:'Account Manager',tags:['Customer relationships','Sales enablement','Partnerships'],metrics:[["25%", "increase in annual recurring revenue"], ["90+", "customer satisfaction maintained"], ["80%", "of partners boosted monthly sales"]],bullets:['Led five account managers serving <em>Fortune 500 clients</em>, delivering personalized solutions and managing feature requests.','Maintained CSAT above 90 while increasing <em>annual recurring revenue by 25%</em>.','Pioneered the first Partnership Success Scheme with marketing consultation and sales enablement, <em>boosting monthly sales for 80% of partners</em>.']}
 ];
 const brands=[["https://arraycorp.com/", "https://a.storyblok.com/f/289207482902754/468x116/efad263357/logo-wordmark.svg"], ["https://www.futronicsus.com/", "https://cdn.builtin.com/cdn-cgi/image/f=auto,fit=contain,w=200,h=200,q=100/sites/www.builtin.com/files/2022-09/logo_1.jpeg"], ["https://aws.amazon.com/", "https://a0.awsstatic.com/libra-css/images/site/touch-icon-ipad-144-smile.png"], ["https://www.skedulo.com/", "https://assets.skedulo.com/assets/design/skedulo-design-system/ui/nav-logo-word.svg"], ["https://www.b3networks.com/", "https://images.squarespace-cdn.com/content/v1/605946bb59f141190828615d/f34ab602-4525-41e3-ade8-bccadf28d6e2/B3+NETWORKS.png?format=1500w"]];
-const companies = brands.map(([website, logo], index) => ({
-  website,
-  logo,
-  name: index === 4 ? 'B3 Networks (formerly Hoiio)' : roles[index].company,
-  roles: index === 4 ? roles.slice(4) : [roles[index]],
-}));
+const companyOrder = [0, 2, 1, 3, 4];
+const companies = companyOrder.map(index => {
+  const [website, logo] = brands[index];
+  return {
+    website,
+    logo,
+    name: index === 4 ? 'B3 Networks (formerly Hoiio)' : roles[index].company,
+    roles: index === 4 ? roles.slice(4) : [roles[index]],
+  };
+});
 
 const list = document.querySelector('#roles');
 const panel = document.querySelector('#role-detail');
